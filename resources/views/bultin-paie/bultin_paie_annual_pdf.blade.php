@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bulletin de Paie Annuel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 5mm;
+            padding: 0;
+            font-size: 9px;
+            line-height: 1.1;
+        }
+
+        /* Header Section */
+        .bulletin-container {
+            border: 2px solid #000;
+            width: 100%;
+        }
+
+        .header-title {
+            background-color: #99ccff;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 8px;
+            border-bottom: 1px solid #000;
+        }
+
+        .header-content {
+            display: table;
+            width: 100%;
+        }
+
+        .logo-cell {
+            display: table-cell;
+            width: 120px;
+            vertical-align: top;
+            border-right: 1px solid #000;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .logo-box {
+            width: 100px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .info-cell {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            border: 1px solid #000;
+            padding: 3px 5px;
+            font-size: 9px;
+            height: 16px;
+            vertical-align: middle;
+        }
+
+        .info-label {
+            background-color: #E8E8E8;
+            font-weight: bold;
+            width: 120px;
+        }
+
+        .info-value {
+            background-color: white;
+            width: 150px;
+        }
+
+        .info-label2 {
+            background-color: #E8E8E8;
+            font-weight: bold;
+            width: 100px;
+        }
+
+        .info-value2 {
+            background-color: white;
+        }
+
+        /* Payroll Table */
+        .payroll-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid #000;
+        }
+
+        .payroll-table th {
+            background-color: #99ccff;
+            color: white;
+            padding: 3px 3px;
+            border: 1px solid #000;
+            font-weight: bold;
+            text-align: center;
+            font-size: 9px;
+        }
+
+        .payroll-table td {
+            padding: 2px 5px;
+            border-right: 1px solid #000;
+            border-left: 1px solid #000;
+            border-top: none;
+            border-bottom: none;
+            font-size: 9px;
+            vertical-align: middle;
+            height: 14px;
+        }
+
+        .payroll-table .td_ls {
+            background-color: #99ccff !important;
+            border-top: 1px solid #000 !important;
+        }
+
+        .payroll-table .td_tr {
+            border-top: 1px solid #000 !important;
+        }
+
+        .category-row {
+            background-color: #D0D0D0;
+            font-weight: bold;
+            color: #000080;
+        }
+
+        .amount-cell {
+            text-align: right;
+            font-weight: normal;
+        }
+
+        .total-row {
+            background-color: #F0F0F0;
+            font-weight: bold;
+        }
+
+        .net-payer-row {
+            background-color: #99ccff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .empty-row {
+            background-color: #F8F8F8;
+            height: 20px;
+        }
+
+        .signature-table {
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+
+        .signature-table td {
+            font-size: 10px;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        .signature-left {
+            text-align: left;
+            width: 50%;
+        }
+
+        .signature-right {
+            text-align: right;
+            width: 50%;
+        }
+
+        .company-info {
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+            position: fixed;
+            bottom: 10mm;
+            width: 100%;
+        }
+
+        .company-info p {
+            margin: 2px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="bulletin-container">
+        <div class="header-title">BULLETIN DE PAIE ANNUEL</div>
+        <div class="header-content">
+            <div class="logo-cell">
+                <div class="logo-box">
+                    @if (!empty($companySettings['logo_path']))
+                        <img src="{{ $companySettings['logo_path'] }}" alt="Logo">
+                    @else
+                        <div>No Logo Available</div>
+                    @endif
+                </div>
+            </div>
+            <div class="info-cell">
+                <table class="info-table">
+                    <tr>
+                        <td class="info-label">Nom et Prénom</td>
+                        <td class="info-value">{{ $employee['name'] }} {{ $employee['first_name'] }}</td>
+                        <td class="info-label2">Période</td>
+                        <td class="info-value2">{{ $period['start'] }} - {{ $period['end'] }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">C.I.N</td>
+                        <td class="info-value">{{ $employee['cin'] }}</td>
+                        <td class="info-label2">Date d'embauche</td>
+                        <td class="info-value2">{{ $employee['hire_date'] }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">N° Matricule CNSS</td>
+                        <td class="info-value">{{ $employee['cnss_number'] }}</td>
+                        <td class="info-label2">N° ESE</td>
+                        <td class="info-value2">{{ $employee['ese_number'] }}</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Situation Familiale</td>
+                        <td class="info-value">{{ $employee['marital_status'] }}</td>
+                        <td class="info-label2">Nombre d'enfants</td>
+                        <td class="info-value2">{{ $employee['children_count'] }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="payroll-section">
+        <table class="payroll-table" style="border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Désignation</th>
+                    <th>Base</th>
+                    <th>Les Taux</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>=</td>
+                    <td>SALAIRE DE BASE</td>
+                    <td class="amount-cell">{{ number_format($payroll['base_salary'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell"></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>=</td>
+                    <td>JOURS DE TRAVAIL</td>
+                    <td class="amount-cell">{{ $payroll['sumheures'] }}</td>
+                    <td class="amount-cell"></td>
+                    <td></td>
+                </tr>
+                <tr class="category-row p-2">
+                    <td>=</td>
+                    <td>SALAIRE MENSUEL</td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell">{{ number_format($payroll['salaired'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['salaired'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>JOURS FÉRIÉS CHÔMÉS PAYÉS</td>
+                    <td class="amount-cell">{{ $payroll['joursFeriesCount'] ?? 0 }}</td>
+                    <td class="amount-cell">{{ $payroll['joursFeriesCount'] > 0 ? number_format($payroll['TauxJFC'] ?? 0, 2, ',', ' ') : '0' }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['jour_ferie'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>JOURS FÉRIÉS TRAVAILLÉS</td>
+                    <td class="amount-cell">{{ $payroll['joursFeriesTravaillesCount'] ?? 0 }}</td>
+                    <td class="amount-cell">{{ $payroll['joursFeriesTravaillesCount'] > 0 ? number_format($payroll['base_salary'] ?? 0, 2, ',', ' ') : '0' }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['jours_feries_travailles'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>CONGÉS À PAYER</td>
+                    <td class="amount-cell">{{ $payroll['conges_paye_count'] ?? 0 }}</td>
+                    <td class="amount-cell">{{ $payroll['tauxCongePay'] ? number_format($payroll['tauxCongePay'], 2, ',', ' ') : '0' }}</td>
+                    <td class="amount-cell">{{ $payroll['conges_paye'] ? number_format($payroll['conges_paye'], 2, ',', ' ') : '0' }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>HEURE SUPPLÉMENTAIRE À 25%</td>
+                    <td class="amount-cell">{{ number_format($payroll['heurSuppPresencematin'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ $payroll['heurSuppPresencematin'] > 0 ? number_format($payroll['tauxHeureSupp'] * 1.25, 2, ',', ' ') : '0' }}</td>
+                    <td class="amount-cell">{{ $payroll['heurSuppPresencematin'] > 0 ? number_format($payroll['heurSupp25'] ?? 0, 2, ',', ' ') : '0' }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>HEURE SUPPLÉMENTAIRE À 50%</td>
+                    <td class="amount-cell">{{ number_format(($payroll['heurSuppPresencematinF'] ?? 0) + ($payroll['heurSuppPresenceNuit'] ?? 0), 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ (($payroll['heurSuppPresencematinF'] ?? 0) + ($payroll['heurSuppPresenceNuit'] ?? 0)) > 0 ? number_format($payroll['tauxHeureSupp'] * 1.5, 2, ',', ' ') : '0' }}</td>
+                    <td class="amount-cell">{{ (($payroll['heurSuppPresencematinF'] ?? 0) + ($payroll['heurSuppPresenceNuit'] ?? 0)) > 0 ? number_format($payroll['heurSupp50'] ?? 0, 2, ',', ' ') : '0' }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>HEURE SUPPLÉMENTAIRE À 100%</td>
+                    <td class="amount-cell">{{ number_format($payroll['heurSuppPresenceNuitF'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ $payroll['heurSuppPresenceNuitF'] > 0 ? number_format($payroll['tauxHeureSupp'] * 2, 2, ',', ' ') : '0' }}</td>
+                    <td class="amount-cell">{{ $payroll['heurSuppPresenceNuitF'] > 0 ? number_format($payroll['heurSupp100'] ?? 0, 2, ',', ' ') : '0' }}</td>
+                </tr>
+                <tr class="category-row">
+                    <td>=</td>
+                    <td><strong>SALAIRE DE BASE IMPOSABLE</strong></td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell">{{ number_format($payroll['salaireBaseImposable'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>PRIME D'ANCIENNETÉ</td>
+                    <td></td>
+                    <td class="amount-cell">{{ $payroll['seniority_rate'] ?? '0%' }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['prime_anciennete'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>PRIME DE PANIER</td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell">{{ number_format($payroll['primPanierInput'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>PRIME DE DÉPLACEMENT</td>
+                    <td class="amount-cell">{{ number_format($payroll['tauxPrimeDeplacementInput'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['PrimeDeplacementInput'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['PrimeDeplacement'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>PRIME DE TRANSPORT</td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell">{{ number_format($payroll['ind_transUrbainInput'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>PRIMES DIVERSES</td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell">{{ number_format($payroll['primesDiversInput'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr class="total-row">
+                    <td>=</td>
+                    <td><strong>SALAIRE BRUT GLOBAL</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td class="amount-cell">
+                        <strong>{{ number_format($payroll['salaireBG'] ?? 0, 2, ',', ' ') }}</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>TOTAL DES PRIMES NON IMPOSABLES</td>
+                    <td></td>
+                    <td class="amount-cell"></td>
+                    <td class="amount-cell">{{ number_format($payroll['primNonimposables'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr class="total-row">
+                    <td>=</td>
+                    <td><strong>SALAIRE BRUT IMPOSABLE</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td class="amount-cell">
+                        <strong>{{ number_format($payroll['gross_salary'] ?? 0, 2, ',', ' ') }}</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>COTISATIONS CNSS</td>
+                    <td class="amount-cell">{{ number_format($payroll['gross_salary'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ $payroll['cnss_rate'] ?? '0' }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['cnss_deduction'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>COTISATION AMO</td>
+                    <td class="amount-cell">{{ number_format($payroll['gross_salary'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ $payroll['amo_rate'] ?? '0' }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['amo_deduction'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>FRAIS PROFESSIONNELS</td>
+                    <td class="amount-cell">{{ number_format($payroll['gross_salary'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['fraisPros'] ?? 0, 2, ',', ' ') }} %</td>
+                    <td class="amount-cell">{{ number_format($payroll['professional_tax_deduction'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr class="category-row">
+                    <td>=</td>
+                    <td><strong>SALAIRE NET IMPOSABLE</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td class="amount-cell">
+                        <strong>{{ number_format($payroll['taxable_salary'] ?? 0, 2, ',', ' ') }}</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>IR BRUT</td>
+                    <td class="amount-cell">{{ number_format($payroll['taxable_salary'] ?? 0, 2, ',', ' ') }}</td>
+                    <td class="amount-cell">{{ sprintf("%.2f%%", $payroll['irData'] ?? 0) }}</td>
+                    <td class="amount-cell">{{ number_format($payroll['gross_ir'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>CHARGE FAMILIALE</td>
+                    <td></td>
+                    <td></td>
+                    <td class="amount-cell">{{ number_format($payroll['charge_familiale'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr class="category-row">
+                    <td>=</td>
+                    <td><strong>IR NET</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td class="amount-cell">{{ number_format($payroll['net_ir'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td>AVANCEMENTS DE SALAIRE</td>
+                    <td></td>
+                    <td></td>
+                    <td class="amount-cell">{{ number_format($payroll['avancements_sal'] ?? 0, 2, ',', ' ') }}</td>
+                </tr>
+                <tr class="net-payer-row">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="text-align: center;"><strong>NET À PAYER</strong></td>
+                    <td class="amount-cell">
+                        <strong>{{ number_format($payroll['net_to_pay'] ?? 0, 2, ',', ' ') }}</strong>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <table class="signature-table">
+        <tr>
+            <td class="signature-left">Signature: ANASSI DES TRAVAUX DIVERS</td>
+            <td class="signature-right">Signature du bénéficiaire:</td>
+        </tr>
+    </table>
+</body>
+</html>

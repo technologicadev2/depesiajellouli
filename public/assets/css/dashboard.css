@@ -1,0 +1,453 @@
+/* Ajustement des colonnes - largeur légèrement augmentée */
+.col-12.col-sm-6.col-md-4.col-lg-2.col-xl-2 {
+    flex: 0 0 auto;
+    max-width: 100%; 
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+}
+
+/* Cartes avec taille augmentée en largeur et hauteur */
+.clickable-card .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 12px;
+    min-height: 180px; /* Augmenté de 150px à 180px */
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    
+}
+
+
+
+.col-md-12{
+    margin-top:40px ;
+}
+
+/* Ajustement pour mobile */
+@media (max-width: 576px) {
+    .clickable-card .card {
+        min-height: 140px; /* Augmenté de 120px à 140px */
+    }
+}
+
+/* Effets hover et active */
+.clickable-card:hover .card,
+.clickable-card:active .card {
+    transform: translateY(-3px); /* Réduit de 5px à 3px */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Card body ajustements */
+.clickable-card .card-body {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem; /* Réduit le padding interne */
+}
+
+/* Réduction de la taille des titres */
+.clickable-card .card-body h4 {
+    font-size: 1.5rem; /* Taille du nombre principal */
+    margin-bottom: 0;
+}
+
+.clickable-card .card-body span:first-child {
+    font-size: 0.85rem; /* Taille du titre de la carte */
+    font-weight: 500;
+}
+
+.clickable-card .card-body small {
+    font-size: 0.75rem; /* Taille du sous-titre */
+}
+
+/* Ajustement de l'icône circulaire */
+.icon-circle {
+    width: 38px; /* Réduit de 40px */
+    height: 38px; /* Réduit de 40px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+}
+
+.icon-circle i {
+    font-size: 1.3rem; /* Légèrement réduit */
+}
+
+.icon-circle:hover {
+    background-color: #007bff !important;
+    color: white;
+}
+
+/* Couleurs de fond des cartes */
+.card-user {
+    background-color: #e6f3ff;
+}
+
+.card-depenses {
+    background-color: #ffe6e6;
+}
+
+.card-salaries {
+    background-color: #e6ffe6;
+}
+
+.card-projects {
+    background-color: #f0f0f0;
+}
+
+.card-presence {
+    background-color: #f3e6ff;
+}
+
+.card-conge {
+    background-color: #fff5e0;
+}
+
+.card-expiring-documents,
+.card-expiring-vehicles,
+.card-vehicle-expenses {
+    background-color: #fff;
+}
+
+/* Alignement des lignes de cartes - espacement minimal */
+.row.g-4 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem; /* Réduit à 0.5rem pour plus de largeur aux cartes */
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.clickable-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Ajustement pour les badges dans les cartes */
+.clickable-card .badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.5rem;
+}
+
+/* Responsive pour tablettes */
+@media (min-width: 768px) and (max-width: 991px) {
+    .col-12.col-sm-6.col-md-4.col-lg-2.col-xl-2 {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+    }
+}
+
+/* Responsive pour desktop - Modification importante ici */
+@media (min-width: 992px) {
+    .col-12.col-sm-6.col-md-4.col-lg-2.col-xl-2 {
+        flex: 0 0 19.5%; /* Augmenté à 19.5% */
+        max-width: 19.5%;
+    }
+}
+
+/* Responsive pour grand écran */
+@media (min-width: 1200px) {
+    .col-12.col-sm-6.col-md-4.col-lg-2.col-xl-2 {
+        flex: 0 0 19.6%; /* Augmenté à 19.6% */
+        max-width: 19.6%;
+    }
+}
+
+/* Pour très grands écrans */
+@media (min-width: 1400px) {
+    .col-12.col-sm-6.col-md-4.col-lg-2.col-xl-2 {
+        flex: 0 0 19.4%;
+        max-width: 19.4%;
+    }
+}
+
+/* Chart container */
+.chart-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+}
+
+#salaryChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Status des documents */
+.doc-status {
+    font-size: 1.1rem; /* Légèrement réduit */
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.doc-complete {
+    color: #28a745;
+}
+
+.doc-incomplete {
+    color: #ff7684;
+}
+
+.doc-warning {
+    color: #ffc107;
+}
+
+/* Statistiques employés - Card pleine largeur */
+.col-md-4.order-4.order-lg-5 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.col-md-4.order-4.order-lg-5 .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.col-md-4.order-4.order-lg-5 .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.statistics-chart-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+.statistics-chart-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.statistics-chart-center h3 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.statistics-chart-center small {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* Légende des statistiques en ligne horizontale */
+.statistics-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.statistics-legend-item {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.statistics-legend-color {
+    width: 12px; /* Réduit de 14px */
+    height: 12px; /* Réduit de 14px */
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* Employee overlay */
+.employee-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 90%;
+    max-height: 60vh;
+    overflow-y: auto;
+    z-index: 1050;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.employee-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.employee-overlay-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.employee-overlay-header h5 {
+    margin: 0;
+    font-size: 1.1rem; /* Légèrement réduit */
+    font-weight: 600;
+}
+
+.employee-overlay .list-group-item {
+    font-size: 0.9rem; /* Légèrement réduit */
+}
+
+.employee-overlay .list-group-item strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.employee-overlay .list-group-item small.text-muted {
+    font-size: 0.8rem;
+}
+
+.employee-overlay .badge {
+    padding: 5px 10px; /* Réduit */
+    font-weight: 500;
+    font-size: 0.7rem;
+}
+
+.employee-overlay .alert {
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}
+
+/* Couleurs personnalisées */
+.bg-light-red {
+    background-color: #ff6b6b !important;
+    color: #721c24 !important;
+}
+
+.bg-light-yellow {
+    background-color: #ffe066 !important;
+    color: #856404 !important;
+}
+
+.bg-light-green {
+    background-color: #51cf66 !important;
+    color: #2f4e3a !important;
+}
+
+.text-light-red {
+    color: #721c24 !important;
+}
+
+.text-light-yellow {
+    color: #856404 !important;
+}
+
+.text-light-green {
+    color: #2f4e3a !important;
+}
+
+.bg-light-red-opacity-10 {
+    background-color: rgba(255, 107, 107, 0.1) !important;
+}
+
+.bg-light-yellow-opacity-10 {
+    background-color: rgba(255, 224, 102, 0.1) !important;
+}
+
+.border-light-red {
+    border-color: #ff6b6b !important;
+}
+
+.border-light-yellow {
+    border-color: #ffe066 !important;
+}
+
+.badge.bg-light-red,
+.badge.bg-light-yellow,
+.badge.bg-light-green {
+    color: #fff !important;
+}
+
+.list-group-item.bg-light-red-opacity-10,
+.list-group-item.bg-light-yellow-opacity-10 {
+    color: #333 !important;
+}
+
+.list-group-item.bg-light-red-opacity-10 .text-muted,
+.list-group-item.bg-light-yellow-opacity-10 .text-muted {
+    color: #666 !important;
+}
+
+.alert.alert-light-green {
+    background-color: rgba(81, 207, 102, 0.1);
+    border: 1px solid #51cf66;
+    color: #2f4e3a;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Icône de scroll */
+.scroll-icon-container {
+    position: fixed;
+    bottom: 50px;
+    right: 15px;
+    z-index: 1100;
+}
+
+.scroll-icon {
+    cursor: pointer;
+    background-color: #696cff;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-icon:hover {
+    background-color: #5a5dcc !important;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-icon .bx-chevron-up,
+.scroll-icon .bx-chevron-down {
+    transition: transform 0.3s ease;
+}
+
+/* Tooltips et popovers */
+.tooltip-inner {
+    max-width: 300px;
+    text-align: left;
+}
+
+.popover {
+    max-width: 300px;
+    font-size: 0.85rem;
+}
+
+.popover-header {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+.popover-body {
+    white-space: pre-line;
+    color: #333;
+}

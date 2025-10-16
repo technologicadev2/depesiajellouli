@@ -1,0 +1,34 @@
+2025-10-09 10:39:46,251 - INFO - Processing file: C:\Users\USER\Desktop\jalouli\bulltin-jalouliV-4\public\assets/storage/salaries/sara_6/presences/1760002783_F720183.jpg
+2025-10-09 10:39:48,737 - INFO - HTTP Request: POST https://api.mistral.ai/v1/ocr "HTTP/1.1 200 OK"
+2025-10-09 10:39:48,749 - INFO - OCR full text: # LOCAL STAFF WORK TIME SHEET--2025- 09 
+
+![img-0.jpeg](img-0.jpeg)
+2025-10-09 10:39:48,754 - INFO - Extracted CIN from filename: 1760002783
+2025-10-09 10:39:48,755 - INFO - Processing line: # LOCAL STAFF WORK TIME SHEET--2025- 09 
+2025-10-09 10:39:48,755 - INFO - Line skipped (not a valid row): # LOCAL STAFF WORK TIME SHEET--2025- 09 
+2025-10-09 10:39:48,756 - INFO - Processing line: 
+2025-10-09 10:39:48,756 - INFO - Line skipped (not a valid row): 
+2025-10-09 10:39:48,756 - INFO - Processing line: ![img-0.jpeg](img-0.jpeg)
+2025-10-09 10:39:48,757 - INFO - Line skipped (not a valid row): ![img-0.jpeg](img-0.jpeg)
+2025-10-09 10:39:48,757 - INFO - Final output: {
+  "cin": "1760002783",
+  "annee": "2025",
+  "table": []
+}
+2025-10-09 10:41:24,838 - INFO - Processing file: C:\Users\USER\Desktop\jalouli\bulltin-jalouliV-4\public\assets/storage/salaries/sara_6/presences/1760002883_F720183.jpg
+2025-10-09 10:41:27,155 - INFO - HTTP Request: POST https://api.mistral.ai/v1/ocr "HTTP/1.1 200 OK"
+2025-10-09 10:41:27,164 - INFO - OCR full text: # LOCAL STAFF WORK TIME SHEET--2025- 09 
+
+![img-0.jpeg](img-0.jpeg)
+2025-10-09 10:41:27,167 - INFO - Extracted CIN from filename: 1760002883
+2025-10-09 10:41:27,167 - INFO - Processing line: # LOCAL STAFF WORK TIME SHEET--2025- 09 
+2025-10-09 10:41:27,167 - INFO - Line skipped (not a valid row): # LOCAL STAFF WORK TIME SHEET--2025- 09 
+2025-10-09 10:41:27,167 - INFO - Processing line: 
+2025-10-09 10:41:27,167 - INFO - Line skipped (not a valid row): 
+2025-10-09 10:41:27,167 - INFO - Processing line: ![img-0.jpeg](img-0.jpeg)
+2025-10-09 10:41:27,167 - INFO - Line skipped (not a valid row): ![img-0.jpeg](img-0.jpeg)
+2025-10-09 10:41:27,168 - INFO - Final output: {
+  "cin": "1760002883",
+  "annee": "2025",
+  "table": []
+}
